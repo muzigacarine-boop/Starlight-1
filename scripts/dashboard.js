@@ -1,51 +1,16 @@
-// Shows the logged-in user's real name on the dashboard.
-// Load this AFTER supabase-client.js, auth.js, data.js and app.js,
-// so it replaces the sample name ("Aline") that those files set.
-
 (async function startDashboard() {
   const { data: { session } } = await db.auth.getSession();
   if (!session) { window.location.href = 'login.html'; return; }
 
+  const set = (id, text) => { const el = document.getElementById(id); if (el) el.textContent = text; };
+
   const { data: profile } = await db
     .from('profiles')
-    .select('first_name, role')
+    .select('first_name')
     .eq('id', session.user.id)
     .maybeSingle();
 
-    if (profile && profile.role === 'staff') {
-  const link = document.createElement('a');
-  link.href = 'admin.html';
-  link.className = 'text-link';
-  link.textContent = 'Staff dashboard →';
-  document.querySelector('.welcome-section').appendChild(link);
-}
-
-  const firstName = (profile && profile.first_name) || session.user.email || 'there';
-  const set = (id, text) => { const el = document.getElementById(id); if (el) el.textContent = text; };
-
-  // Name
-  set('welcomeName', firstName);
-  const profileName = document.querySelector('.profile-name');
-  const avatar = document.querySelector('.avatar');
-  if (profileName) profileName.textContent = firstName;
-  if (avatar) avatar.textContent = firstName.charAt(0).toUpperCase();
-
-  // Log out
-  const profileButton = document.getElementById('profileButton');
-  if (profileButton) {
-    profileButton.addEventListener('click', () => {
-      if (confirm('Log out of Starlight check-in?')) logOut();
-    });
-  }
-
-  // Staff link
-  if (profile && profile.role === 'staff') {
-    const link = document.createElement('a');
-    link.href = 'admin.html';
-    link.className = 'text-link';
-    link.textContent = 'Staff dashboard →';
-    document.querySelector('.welcome-section').appendChild(link);
-  }
+  set('welcomeName', (profile && profile.first_name) || session.user.email || 'there');
 
   // Real check-in data
   const { data: checkins } = await db
@@ -70,17 +35,16 @@
   const total = Math.min(months.size, 12);
 
   // Banner
+  const button = document.getElementById('checkinButton');
   if (doneThisMonth) {
     set('checkinStatus', 'COMPLETE');
     set('checkinTitle', "You're all set for this month");
     set('checkinDescription', 'Thank you for checking in. See you next month!');
-    const button = document.getElementById('checkinButton');
     if (button) button.innerHTML = 'Checked in ✓';
   } else {
     set('checkinStatus', 'DUE THIS MONTH');
     set('checkinTitle', 'Your monthly check-in is waiting');
     set('checkinDescription', 'Take a minute to share your progress and stay connected to new opportunities.');
-    const button = document.getElementById('checkinButton');
     if (button) button.innerHTML = 'Complete check-in <span aria-hidden="true">→</span>';
   }
 
@@ -106,7 +70,7 @@
       text.textContent = 'Complete your monthly check-ins to build your progress.';
     } else if (total >= 12) {
       title.textContent = 'Milestone reached!';
-      text.textContent = "You completed 12 monthly check-ins. Thank you for staying connected.";
+      text.textContent = 'You completed 12 monthly check-ins. Thank you for staying connected.';
     } else {
       title.textContent = left + ' more check-in' + (left > 1 ? 's' : '') + ' until your ' + next + '-month milestone.';
       text.textContent = 'Keep going. Every month counts.';

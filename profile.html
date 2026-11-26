@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your profile | Starlight Connect</title>
+  <link rel="stylesheet" href="styles/style.css">
+  <link rel="stylesheet" href="styles/profile.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="Starlight Connect home">
+        <span class="brand-mark">S</span>
+        <span class="brand-name">starlight<span>check-in</span></span>
+      </a>
+      <button class="profile-button" id="logoutButton" type="button">
+        <span class="avatar" id="avatar">S</span>
+        <span class="profile-name">Log out</span>
+      </button>
+    </header>
+
+    <main class="dashboard">
+      <section class="welcome-section">
+        <p class="eyebrow">YOUR PROFILE</p>
+        <h1>Your details</h1>
+        <p class="welcome-description">
+          Keep your details up to date so Starlight can stay in touch with you.
+          Only you and Starlight staff can see them.
+        </p>
+        <a class="text-link" href="index.html">← Back to dashboard</a>
+      </section>
+
+      <section class="checkin-form-card">
+        <form id="profile-form">
+
+          <h2 class="profile-section-title">About you</h2>
+          <div class="profile-row">
+            <div class="form-group">
+              <label for="first_name">First name</label>
+              <input type="text" id="first_name" required>
+            </div>
+            <div class="form-group">
+              <label for="surname">Surname</label>
+              <input type="text" id="surname" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="other_name">Other name <span class="optional">(optional)</span></label>
+            <input type="text" id="other_name">
+          </div>
+
+          <div class="profile-row">
+            <div class="form-group">
+              <label for="id_type">ID type</label>
+              <select id="id_type" required>
+                <option value="">Select…</option>
+                <option value="national_id">National ID</option>
+                <option value="refugee_id">Refugee ID</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="id_number">ID number</label>
+              <input type="text" id="id_number" maxlength="30" autocomplete="off" required>
+            </div>
+          </div>
+
+          <div class="profile-row">
+            <div class="form-group">
+              <label for="date_of_birth">Date of birth</label>
+              <input type="date" id="date_of_birth" min="1950-01-01" required>
+            </div>
+            <div class="form-group">
+              <label for="graduation_year">Year of graduation</label>
+              <input type="number" id="graduation_year" min="2000" max="2035" required>
+            </div>
+          </div>
+
+          <h2 class="profile-section-title">Family details</h2>
+          <div class="profile-row">
+            <div class="form-group">
+              <label for="father_name">Father's names</label>
+              <input type="text" id="father_name" required>
+            </div>
+            <div class="form-group">
+              <label for="mother_name">Mother's names</label>
+              <input type="text" id="mother_name" required>
+            </div>
+          </div>
+          <div class="profile-row">
+            <div class="form-group">
+              <label for="maternal_grandmother_name">Maternal grandmother</label>
+              <input type="text" id="maternal_grandmother_name">
+            </div>
+            <div class="form-group">
+              <label for="maternal_grandfather_name">Maternal grandfather</label>
+              <input type="text" id="maternal_grandfather_name">
+            </div>
+          </div>
+          <div class="profile-row">
+            <div class="form-group">
+              <label for="paternal_grandmother_name">Paternal grandmother</label>
+              <input type="text" id="paternal_grandmother_name">
+            </div>
+            <div class="form-group">
+              <label for="paternal_grandfather_name">Paternal grandfather</label>
+              <input type="text" id="paternal_grandfather_name">
+            </div>
+          </div>
+
+          <h2 class="profile-section-title">How to reach you</h2>
+          <div class="profile-row">
+            <div class="form-group">
+              <label for="personal_contact">Personal contact</label>
+              <input type="tel" id="personal_contact" autocomplete="tel" required>
+            </div>
+            <div class="form-group">
+              <label for="alternative_contact">Alternative contact</label>
+              <input type="tel" id="alternative_contact">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="email">Email (your login)</label>
+            <input type="email" id="email" disabled>
+          </div>
+
+          <button class="primary-button" type="submit">Save profile</button>
+          <p id="formMessage" class="form-message" role="status"></p>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-client.js"></script>
+  <script src="scripts/auth.js"></script>
+  <script src="scripts/profile.js"></script>
+</body>
+</html>

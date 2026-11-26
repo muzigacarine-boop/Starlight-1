@@ -1,9 +1,10 @@
+
 /* Login page
    Uses the colour variables, topbar, brand and .primary-button from style.css,
    so load style.css BEFORE this file. */
 
 .auth-top-link {
-  color: var(--turquoise-dark);
+  color: var(--brand-teal);
   font-size: 13px;
   font-weight: 800;
 }
@@ -37,14 +38,15 @@
   height: 5px;
   background: linear-gradient(
     90deg,
-    var(--turquoise-dark),
-    var(--turquoise),
-    var(--kobi-pink)
+    var(--brand-teal),
+    var(--brand-green),
+    var(--brand-orange),
+    var(--brand-pink)
   );
 }
 
 .auth-card h1 {
-  color: var(--deep-plum);
+  color: var(--text-primary);
   font-size: clamp(26px, 4vw, 32px);
   font-weight: 800;
   line-height: 1.2;
@@ -71,7 +73,7 @@
 }
 
 .auth-field label {
-  color: var(--deep-plum);
+  color: var(--text-primary);
   font-size: 13px;
   font-weight: 700;
 }
@@ -79,17 +81,17 @@
 .auth-field input {
   width: 100%;
   padding: 14px 15px;
-  border: 1px solid #ded5e2;
+  border: 1px solid var(--border);
   border-radius: 12px;
-  background: #fff;
-  color: var(--deep-plum);
-  transition: border-color 0.2s ease;
+  background: var(--surface);
+  color: var(--text-primary);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .auth-field input:focus {
-  outline: 2px solid var(--turquoise);
+  outline: 2px solid var(--brand-teal);
   outline-offset: 2px;
-  border-color: var(--turquoise-dark);
+  border-color: var(--brand-teal);
 }
 
 .auth-form .primary-button {
@@ -104,11 +106,12 @@
 }
 
 .auth-switch a {
-  color: var(--turquoise-dark);
+  color: var(--brand-teal);
   font-weight: 800;
 }
 
 .auth-switch a:hover {
+  color: var(--brand-pink);
   text-decoration: underline;
 }
 
@@ -121,4 +124,9 @@
   .auth-card {
     padding: 32px 22px 26px;
   }
+}
+.brand-logo {
+  width: 46px;
+  height: 46px;
+  object-fit: contain;
 }
